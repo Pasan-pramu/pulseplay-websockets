@@ -4,6 +4,10 @@ import {matches} from "../db/schema.js";
 import {db} from "../db/db.js";
 import {getMatchStatus} from "../utils/match-status.js";
 import {desc} from "drizzle-orm";
+import { createRequire } from 'module';
+
+var require = createRequire(import.meta.url);
+var module = { exports: {} };
 
 export const  matchRouter = Router();
 
@@ -51,11 +55,15 @@ matchRouter.post('/', async (req, res) => {
             status: getMatchStatus(startTime,endTime),
         }).returning();
 
-        if (res.app.locals.broadcastMatchCreated){
-            res.app.locals.broadcastMatchCreated(event);
-        }
-
         res.status(201).json({message:'Match created successfully',match:event})
+
+        if (res.app.locals.broadcastMatchCreated){
+            try{
+                res.app.locals.broadcastMatchCreated(event);
+            }catch(e){
+                console.error(e);
+            }
+        }
 
     }catch(e){
         console.error(e);
