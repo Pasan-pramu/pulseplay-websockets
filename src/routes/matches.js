@@ -4,6 +4,10 @@ import {matches} from "../db/schema.js";
 import {db} from "../db/db.js";
 import {getMatchStatus} from "../utils/match-status.js";
 import {desc} from "drizzle-orm";
+import { createRequire } from 'module';
+
+var require = createRequire(import.meta.url);
+var module = { exports: {} };
 
 export const  matchRouter = Router();
 
@@ -28,7 +32,8 @@ matchRouter.get('/', async (req, res) => {
        res.json({data:data});
 
    }catch(e){
-         res.status(500).json({error:'Failed to fetch matches',details:JSON.stringify(e)});
+         console.error(e);
+         res.status(500).json({error:'Failed to fetch matches'});
    }
 
 });
@@ -51,6 +56,7 @@ matchRouter.post('/', async (req, res) => {
         }).returning();
         res.status(201).json({message:'Match created successfully',match:event})
     }catch(e){
-        res.status(500).json({error:'Failed to create match',details:JSON.stringify(e)});
+        console.error(e);
+        res.status(500).json({error:'Failed to create match'});
     }
 })
