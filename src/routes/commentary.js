@@ -4,6 +4,10 @@ import { db } from '../db/db.js';
 import { commentary } from '../db/schema.js';
 import { listCommentaryQuerySchema } from '../validation/commentary.js';
 import { matchIdParamSchema } from '../validation/matches.js';
+import { createRequire } from 'module';
+
+var require = createRequire(import.meta.url);
+var module = { exports: {} };
 
 export const commentaryRouter = Router({ mergeParams: true });
 
